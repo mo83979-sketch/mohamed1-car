@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeDrive - Search Cars</title>
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">LUXEDRIVE</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="index.html" class="active">Search Cars</a>
+      <a href="#">My Bookings</a>
+    </nav>
+    <button class="btn-dashboard">Dashboard</button>
+  </header>
+
+  <!-- Top Search Bar Form -->
+  <section class="search-form-section">
+    <div class="search-form-container">
+      <div class="form-group">
+        <label>Pickup Location</label>
+        <input type="text" id="pickup" placeholder="Enter pickup address">
+      </div>
+      <div class="form-group">
+        <label>Destination</label>
+        <input type="text" id="destination" placeholder="Where are you going?">
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input 
+          type="text" 
+          id="search-date" 
+          placeholder="yyyy-mm-dd" 
+          onfocus="(this.type='date')" 
+          onblur="if(!this.value)this.type='text'"
+        >
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input 
+          type="text" 
+          id="search-time" 
+          placeholder="--:-- --" 
+          onfocus="(this.type='time')" 
+          onblur="if(!this.value)this.type='text'"
+        >
+      </div>
+      <button class="btn-search" id="btn-submit-search">Search Available Cars</button>
+    </div>
+  </section>
+
+  <!-- Main Grid Layout -->
+  <main class="main-layout">
+    
+    <!-- Sidebar Filters -->
+    <aside class="filters-sidebar">
+      <div class="filter-header">
+        <h3>FILTER RESULTS</h3>
+      </div>
+
+      <!-- Car Type -->
+      <div class="filter-group">
+        <h4>CAR TYPE</h4>
+        <label><input type="checkbox" value="Executive Sedan" class="filter-type"> Executive Sedan</label>
+        <label><input type="checkbox" value="Ultra Luxury Sedan" class="filter-type"> Ultra Luxury Sedan</label>
+        <label><input type="checkbox" value="Luxury SUV" class="filter-type"> Luxury SUV</label>
+        <label><input type="checkbox" value="Premium SUV" class="filter-type"> Premium SUV</label>
+        <label><input type="checkbox" value="Bespoke Luxury" class="filter-type"> Bespoke Luxury</label>
+      </div>
+
+      <!-- Seats -->
+      <div class="filter-group">
+        <h4>MIN. SEATS</h4>
+        <div class="seats-options">
+          <button class="seat-btn active" data-seats="any">Any</button>
+          <button class="seat-btn" data-seats="2">2+</button>
+          <button class="seat-btn" data-seats="4">4+</button>
+          <button class="seat-btn" data-seats="5">5+</button>
+          <button class="seat-btn" data-seats="7">7+</button>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="filter-group">
+        <h4>MAX PRICE / HR</h4>
+        <input type="range" id="price-range" min="50" max="300" value="300">
+        <div class="range-labels">
+          <span>$50</span>
+          <span id="price-value">$300</span>
+        </div>
+      </div>
+
+      <button id="reset-filters" class="btn-reset">Reset Filters</button>
+    </aside>
+
+    <!-- Results Cars Section -->
+    <section class="results-container">
+      <div class="results-header">
+        <h2>Available Cars</h2>
+        <div class="results-controls">
+          <span id="results-count">0 results</span>
+          <select id="sort-select">
+            <option value="nearest">Nearest First</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards Container -->
+      <div class="cars-grid" id="cars-grid"></div>
+    </section>
+
+  </main>
+
+  <script src="js/cars-data.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
